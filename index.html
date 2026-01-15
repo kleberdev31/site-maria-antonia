@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<title>Maria Antônia ❤️</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600&family=Poppins:wght@300;400&display=swap" rel="stylesheet">
+
+<style>
+body {
+  margin: 0;
+  font-family: 'Poppins', sans-serif;
+  background: linear-gradient(135deg, #ff758c, #78029b);
+  overflow-x: hidden;
+}
+
+/* Corações caindo */
+.heart {
+  position: fixed;
+  top: -10px;
+  color: rgba(255, 20, 100, 0.85);
+  animation: fall linear infinite;
+  pointer-events: none;
+}
+
+@keyframes fall {
+  to {
+    transform: translateY(110vh);
+  }
+}
+
+header {
+  text-align: center;
+  padding: 90px 20px;
+  color: white;
+}
+
+header h1 {
+  font-family: 'Playfair Display', serif;
+  font-size: 2.8em;
+}
+
+header p {
+  font-size: 1.2em;
+}
+
+section {
+  background: white;
+  margin: 30px auto;
+  padding: 40px 20px;
+  max-width: 900px;
+  border-radius: 20px;
+  box-shadow: 0 10px 30px rgba(0,0,0,0.25);
+}
+
+h2 {
+  text-align: center;
+  font-family: 'Playfair Display', serif;
+}
+
+.texto {
+  text-align: center;
+  font-size: 1.1em;
+  line-height: 1.8;
+}
+
+.contador {
+  text-align: center;
+  font-size: 1.6em;
+  margin-top: 15px;
+  color: #72007f;
+  font-weight: bold;
+}
+
+.galeria {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px,1fr));
+  gap: 15px;
+  margin-top: 25px;
+}
+
+.galeria img {
+  width: 100%;
+  border-radius: 15px;
+}
+</style>
+</head>
+
+<body>
+
+<!-- Música -->
+<audio autoplay loop>
+  <source src="musica.mp3.mp3" type="audio/mpeg">
+</audio>
+
+<header>
+  <h1>Maria Antônia ❤️</h1>
+  <p>Desde 12 de junho de 2024, meu coração tem dona.</p>
+</header>
+
+<section>
+  <h2>Estamos juntos há 💕</h2>
+  <div class="contador" id="contador"></div>
+</section>
+
+<section>
+  <h2>O Quanto Eu Te Amo</h2>
+  <p class="texto">
+    Maria Antônia, desde aquele diia no Senai, eu soube que minha vida mudaria. Posso dizer que ela ganhou mais cor, mais sentido
+    e mais amor. A cada dia ao seu lado, eu tenho a prova de que escolheria voce em todas as vidas, se fosse possivel.❤️
+  </p>
+</section>
+
+<section>
+  <h2>Nossos Momentos 📸</h2>
+  <div class="galeria">
+    <img src="foto1.jpg.jpeg" alt="Nós dois">
+    <img src="foto2.jpg.jpeg" alt="Momentos felizes">
+    <img src="foto3.jpg.jpeg" alt="Amor">
+    <img src="foto4.jpg.jpeg" alt="Sempre juntos">
+  </div>
+</section>
+
+<section>
+  <h2>EU TE AMO!!</h2>
+  <p class="texto">
+    Esses últimos dois anos ao seu lado foram incriveis. Cada momento foi especial e só reforçou o quanto eu quero continuar construindo coias 
+    boas ao seu lado. Que a gente siga em frente, enfrentando desafios e celebrando conquistas juntos. 
+  </p>
+</section>
+
+<script>
+// Data do início do relacionamento: 12/06/2024
+const inicio = new Date(2024, 5, 12); // mês começa em 0
+
+function atualizarContador() {
+  const hoje = new Date();
+  const diff = hoje - inicio;
+  const dias = Math.floor(diff / (1000 * 60 * 60 * 24));
+  document.getElementById("contador").innerText =
+    dias + " dias de amor ❤️";
+}
+
+atualizarContador();
+
+// Criar corações caindo
+function criarCoracao() {
+  const coracao = document.createElement("div");
+  coracao.className = "heart";
+  coracao.innerHTML = "❤️";
+  coracao.style.left = Math.random() * 100 + "vw";
+  coracao.style.animationDuration = (3 + Math.random() * 5) + "s";
+  coracao.style.fontSize = (16 + Math.random() * 24) + "px";
+  document.body.appendChild(coracao);
+
+  setTimeout(() => {
+    coracao.remove();
+  }, 8000);
+}
+
+setInterval(criarCoracao, 300);
+</script>
+
+</body>
+</html>
